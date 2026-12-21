@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gran Canaria visszaszámláló</title>
+<meta name="claude:search" content="Visszaszámláló egy repülőútig, naplementés tengerparti plakát stílusában: óriási napszámláló, órák, percek és másodpercek, lenyugvó nap, tenger, dűnék és átszálló repülő. A képen a Roque Nublo, a maspalomasi világítótorony és egy pálma. Alatta beszállókártya formájú járatadatok, az utasfelvétel számlálója, a foglalás adatai és Gran Canaria látnivalói. Utazási countdown, járat-visszaszámláló.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;900&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--night:#0f3460;--coral:#e8505b;--sun:#ffd166;--sand:#f2d6a2;--dune:#e0b877;--ink:#2a1a12;--card:#fffaf0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sand);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.u9{font-family:Unbounded,Outfit,system-ui,sans-serif;font-weight:900;line-height:1.05;margin:0}
+button{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.sky{position:relative;overflow:hidden;color:#fff;text-align:center;padding:18px 16px 190px;background:linear-gradient(#0f3460 0%,#5b3a72 30%,#e8505b 58%,#ff8a3d 82%,#ffd166 100%)}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;font-weight:600;max-width:1240px;margin:0 auto 34px;position:relative;z-index:2}
+.top span{background:#0003;padding:6px 12px;border-radius:99px}
+h1{font-size:clamp(28px,6.5vw,44px);position:relative;z-index:2}
+.big{position:relative;z-index:2;display:flex;justify-content:center;align-items:baseline;gap:10px;margin-top:6px}
+#d{font-size:clamp(120px,38vw,260px);line-height:.9;letter-spacing:-.04em;text-shadow:0 8px 0 #0f346033;font-variant-numeric:tabular-nums}
+.big small{font:500 clamp(18px,4vw,28px) Unbounded,sans-serif}
+.hms{position:relative;z-index:2;display:flex;justify-content:center;gap:10px;margin-top:14px}
+.hms div{background:#0f3460cc;border-radius:14px;padding:10px 0;width:min(28vw,120px)}
+.hms b{display:block;font:900 clamp(26px,7vw,40px)/1 Unbounded,sans-serif;font-variant-numeric:tabular-nums;color:var(--sun)}
+.hms span{font-size:13px}
+#st{position:relative;z-index:2;margin:14px 0 0;font-weight:600;min-height:1.5em}
+.sol{position:absolute;left:50%;bottom:0;width:min(62vw,300px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,50%);background:radial-gradient(#fffbe0,#ffd166 60%,#ffb347);box-shadow:0 0 0 22px #fff3,0 0 0 52px #fff2,0 0 120px 60px #ffd16688;animation:glow 5s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:0 0 0 30px #fff3,0 0 0 70px #fff2,0 0 140px 80px #ffd16699}}
+.fly{position:absolute;top:22%;left:0;display:flex;align-items:center;animation:fly 22s linear infinite;z-index:1}
+.fly i{width:140px;height:2px;background:linear-gradient(90deg,transparent,#fff)}
+.fly svg{width:30px;height:30px;transform:rotate(90deg);fill:#fff}
+@keyframes fly{from{transform:translate(-200px,60px) rotate(-7deg)}to{transform:translate(110vw,-80px) rotate(-7deg)}}
+.sea{position:relative;height:96px;background:linear-gradient(#0e5a7a,#0a3350);overflow:hidden}
+.sea::before{content:"";position:absolute;inset-block:0;left:50%;width:min(60vw,280px);transform:translateX(-50%);background:repeating-linear-gradient(#ffd166cc 0 3px,transparent 3px 10px);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);animation:shim 1.6s linear infinite}
+@keyframes shim{to{background-position-y:10px}}
+.shore{position:relative;margin-top:-46px}
+.dunes{display:block;width:100%;height:70px}
+.faro{position:absolute;left:7%;bottom:34px;width:30px}
+.palm{position:absolute;right:6%;bottom:18px;width:clamp(70px,16vw,110px)}
+.isl{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(50px,11vw,90px);z-index:1}
+.rn{position:absolute;left:27%;bottom:clamp(54px,12vw,96px);transform:translateX(-50%);font-size:13px;font-weight:600;background:#0f3460cc;padding:3px 10px;border-radius:99px;white-space:nowrap;z-index:2}
+</style>
+<header class="sky">
+<div class="top"><span>W6 2265 · Budapest → Las Palmas</span><span>Las Palmas most <b id="lt">–</b></span></div>
+<h1 id="ttl">Indulás Gran Canariára</h1>
+<div class="big" aria-live="off"><span class="u9" id="d">–</span><small>nap</small></div>
+<div class="hms">
+<div><b id="h">–</b><span>óra</span></div>
+<div><b id="m">–</b><span>perc</span></div>
+<div><b id="s">–</b><span>másodperc</span></div>
+</div>
+<p id="st"></p>
+<div class="fly" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div>
+<div class="sol" aria-hidden="true"></div>
+<svg class="isl" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V50c30-4 50-14 74-22 10-4 16-12 24-14l3-12 7-1 3 12c10 2 18 10 30 16 26 12 50 20 80 23 60 5 120 6 179 7v1z" fill="#0a3350"/></svg>
+<span class="rn">Roque Nublo · 1813 m</span>
+</header>
+<div class="sea" aria-hidden="true"></div>
+<div class="shore" aria-hidden="true">
+<svg class="dunes" viewBox="0 0 400 70" preserveAspectRatio="none"><path d="M0 34c60-30 110-26 170-6s120 22 230-14v56H0z" fill="#e0b877"/><path d="M0 52c70-22 130-20 200-4s130 14 200-10v32H0z" fill="#f2d6a2"/></svg>
+<svg class="faro" viewBox="0 0 36 90"><path d="M11 90l4-62h6l4 62z" fill="#2a1a12"/><rect x="12" y="16" width="12" height="12" fill="#ffd166"/><path d="M10 16h16L18 6z" fill="#2a1a12"/></svg>
+<svg class="palm" viewBox="0 0 90 124" fill="none" stroke="#2a1a12" stroke-linecap="round"><path d="M22 124Q26 74 42 32" stroke-width="6"/><g stroke-width="5"><path d="M42 32Q22 10 2 26"/><path d="M42 32Q62 6 86 22"/><path d="M42 32Q24 24 10 48"/><path d="M42 32Q64 26 78 50"/><path d="M42 32Q42 10 54 2"/></g></svg>
+</div>
+
+<style>
+main{max-width:860px;margin:0 auto;padding:6px 16px 48px}
+h2{font-size:clamp(22px,5vw,30px);margin:22px 0 14px}
+.way{position:relative;height:44px;margin:8px 14px 4px;border-bottom:3px dashed var(--ink)}
+.way svg{position:absolute;bottom:-14px;width:28px;height:28px;transform:translateX(-50%) rotate(90deg);fill:var(--coral)}
+.wl{display:flex;justify-content:space-between;font-weight:600;font-size:14px}
+.tk{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 92px;background:var(--card);border-radius:20px;margin-bottom:16px;box-shadow:0 8px 0 var(--dune);overflow:hidden}
+.tk::before,.tk::after{content:"";position:absolute;right:81px;width:22px;height:22px;border-radius:50%;background:var(--sand)}
+.tk::before{top:-11px}.tk::after{bottom:-11px}
+.th{grid-column:1/-1;background:var(--coral);color:#fff;padding:9px 16px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:600}
+.tk.b .th{background:var(--night)}
+.tb{padding:16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 10px}
+.tb .u9{font-size:clamp(26px,8vw,44px)}
+.tb .mid{text-align:center;font-size:13px;border-bottom:2px dashed #2a1a1255;padding-bottom:4px}
+.tb p{margin:0;font-size:14px}.tb p b{font-size:18px}
+.tb .r{text-align:right}.tb .c{text-align:center}
+.stub{border-left:2px dashed #2a1a1255;padding:12px 8px;text-align:center;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.stub b{font:900 26px/1 Unbounded,sans-serif;color:var(--coral)}
+.tk.b .stub b{color:var(--night)}
+.stub small{font-size:13px;display:block}
+.bar{height:34px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 10px)}
+.ci{background:var(--night);color:#fff;border-radius:20px;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:10px 18px;flex-wrap:wrap}
+.ci h2{margin:0;font-size:20px;color:var(--sun)}
+.ci p{margin:4px 0 0;font-size:15px}
+#cc{font:900 clamp(20px,5.5vw,30px)/1.1 Unbounded,sans-serif;color:var(--sun);font-variant-numeric:tabular-nums}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px}
+.g div{background:var(--card);border-radius:16px;padding:14px 16px}
+.g span{font-size:14px;display:block;opacity:.75}
+.g b{font-size:18px}
+.gc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.gc div{background:var(--night);color:#fff;border-radius:16px;padding:16px}
+.gc div:nth-child(3n+2){background:var(--coral)}
+.gc div:nth-child(3n){background:var(--sun);color:var(--ink)}
+.gc b{display:block;font:900 17px/1.2 Unbounded,sans-serif;margin-bottom:6px}
+.gc span{font-size:15px}
+#code{font:900 22px Unbounded,sans-serif;letter-spacing:.08em;color:var(--coral)}
+#cp{margin-left:8px;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:99px;padding:8px 14px;min-height:44px;font-weight:600;cursor:pointer}
+#cp:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+</style>
+<main>
+<div class="way" aria-hidden="true"><svg id="pl" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div>
+<div class="wl"><span>Ma</span><span id="pp"></span><span>Felszállás</span></div>
+
+<h2>Beszállókártyák</h2>
+<article class="tk">
+<div class="th"><span>Odaút · W6 2265</span><span>2027. márc. 2., kedd</span></div>
+<div class="tb"><span class="u9">BUD</span><span class="mid">5 ó 35 p</span><span class="u9">LPA</span>
+<p><b>13:20</b><br>Budapest, 2B</p><p class="c">Wizz Air</p><p class="r"><b>17:55</b><br>Las Palmas</p></div>
+<div class="stub"><div><b id="o">–</b><small>nap múlva</small></div><div class="bar"></div></div>
+</article>
+<article class="tk b">
+<div class="th"><span>Visszaút · W6 2266</span><span>2027. márc. 9., kedd</span></div>
+<div class="tb"><span class="u9">LPA</span><span class="mid">5 ó 10 p</span><span class="u9">BUD</span>
+<p><b>18:40</b><br>Las Palmas</p><p class="c">Wizz Air</p><p class="r"><b>00:50</b> +1<br>Budapest</p></div>
+<div class="stub"><div><b id="v">–</b><small>nap múlva</small></div><div class="bar"></div></div>
+</article>
+
+<section class="ci"><div><h2>Online utasfelvétel</h2><p id="ci"></p></div><div id="cc"></div></section>
+
+<div class="g">
+<div><span>Utasok</span><b>2 fő</b></div>
+<div><span>Kézipoggyász</span><b>1 kicsi/fő · 40×30×20 cm</b></div>
+<div><span>Feladott bőrönd</span><b>1 db · 10 kg</b></div>
+<div><span>Szállás</span><b>El Burrero · márc. 2–9.</b></div>
+</div>
+
+<h2>Ami a szigeten vár</h2>
+<div class="gc">
+<div><b>Maspalomas</b><span>Homokdűnék az óceán partján, a végükön a régi világítótoronnyal, a Faróval.</span></div>
+<div><b>Roque Nublo</b><span>A sziget jelképe: 1813 méteren álló sziklatorony, naplementére a legszebb.</span></div>
+<div><b>Las Canteras</b><span>Las Palmas városi strandja, kb. 3 km aranyhomok, előtte természetes zátony.</span></div>
+<div><b>Papas arrugadas</b><span>Sós héjú, ráncos krumpli piros és zöld mojo szósszal. Kötelező kör.</span></div>
+<div><b>Pico de las Nieves</b><span>A sziget teteje, 1949 m. Tiszta időben átlátni a Teidére, Tenerifére.</span></div>
+<div><b>El Burrero</b><span>A ti partotok: csendes halászfalu a keleti oldalon, a szörfösök kedvence.</span></div>
+</div>
+</main>
+
+<script>
+{
+const dep=Date.parse('2027-03-02T12:20:00Z'),arr=Date.parse('2027-03-02T17:55:00Z'),ret=Date.parse('2027-03-09T18:40:00Z'),t0=Date.parse('2026-12-18T13:00:00Z');
+const $=i=>document.getElementById(i),p=x=>String(x).padStart(2,'0');
+const days=t=>Math.max(0,Math.ceil((t-Date.now())/864e5));
+const fmt=r=>{const d=Math.floor(r/864e5);r%=864e5;return (d?d+' nap ':'')+p(Math.floor(r/36e5))+':'+p(Math.floor(r%36e5/6e4))+':'+p(Math.floor(r%6e4/1e3))};
+let ltf=null;try{ltf=new Intl.DateTimeFormat('hu-HU',{timeZone:'Atlantic/Canary',hour:'2-digit',minute:'2-digit'})}catch(e){}
+function tick(){
+ const now=Date.now();let tgt=dep,ttl='Indulás Gran Canariára',st='';
+ if(now>=dep&&now<ret){tgt=ret;ttl=now<arr?'Úton vagytok!':'Jó nyaralást!';st='Ennyi van még a hazaindulásig'}
+ if(now>=ret){ttl='Jó utat haza!';tgt=now}
+ let r=Math.max(0,tgt-now);
+ $('d').textContent=Math.floor(r/864e5);r%=864e5;
+ $('h').textContent=p(Math.floor(r/36e5));r%=36e5;
+ $('m').textContent=p(Math.floor(r/6e4));r%=6e4;
+ $('s').textContent=p(Math.floor(r/1e3));
+ $('ttl').textContent=ttl;$('st').textContent=st;
+ $('o').textContent=days(dep);$('v').textContent=days(ret);
+ if(ltf)$('lt').textContent=ltf.format(new Date(now));
+ const pr=Math.min(1,Math.max(0,(now-t0)/(dep-t0)));
+ $('pl').style.left=(pr*100)+'%';$('pp').textContent='A várakozás '+Math.round(pr*100)+'%-a letelt';
+ const c1=dep-864e5,c2=ret-864e5;let ci,cc='';
+ if(now<c1){ci='Odaútra márc. 1-jén 13:20-kor nyílik. Ülőhely nincs foglalva.';cc=fmt(c1-now)}
+ else if(now<dep){ci='Odaút: nyitva van, intézd el!';cc='NYITVA'}
+ else if(now<c2){ci='Visszaútra márc. 8-án 19:40-kor (magyar idő) nyílik.';cc=fmt(c2-now)}
+ else if(now<ret){ci='Visszaút: nyitva van, intézd el!';cc='NYITVA'}
+ else ci='Lezárult.';
+ $('ci').textContent=ci;$('cc').textContent=cc;
+}
+tick();setInterval(tick,1000);
+}
+</script>
+</body>
+</html>
